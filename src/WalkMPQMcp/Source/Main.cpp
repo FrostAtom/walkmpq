@@ -22,7 +22,7 @@ namespace
             "\n"
             "Without <game-root> the client must be opened with the client tool (root argument); the file tool works on one archive with mpq.\n"
             "\n"
-            "Claude Code:  claude mcp add walkmpq -- <path>\\WalkMPQMcp.exe \"D:\\games\\World of Warcraft 3.3.5a\"\n"
+            "Claude Code:  claude mcp add walkmpq -- <path>\\WalkMPQMcp.exe \"C:\\Games\\World of Warcraft 3.3.5a\"\n"
             "Generic:      { \"mcpServers\": { \"walkmpq\": { \"command\": \"<path>\\\\WalkMPQMcp.exe\", \"args\": [\"<game-root>\"] } } }\n",
             stderr);
     }
