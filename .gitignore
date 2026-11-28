@@ -1,0 +1,63 @@
+# build output (CMakeLists.txt puts binaries in build/, the presets put the CMake tree in out/)
+/build/
+/out/
+/Testing/
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+vcpkg_installed/
+
+# compiler / linker intermediates
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.pch
+*.ipch
+*.tlog
+*.log
+
+# resource compiler temp files
+RCa*
+RCb*
+*.aps
+
+# IDE and tool state
+.vs/
+.vscode/
+.idea/
+.cache/
+*.user
+*.suo
+*.cfg
+.claude/
+CLAUDE.local.md
+
+# Python
+__pycache__/
+*.pyc
+
+# local analysis databases
+*.i64
+*.idb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+
+# game client data: never commit Blizzard files
+*.mpq
+*.MPQ
+*.dbc
+*.db2
+*.adb
+*.wdb
+*.blp
+*.m2
+*.skin
+*.wmo
+*.adt
+*.wdt

@@ -1,0 +1,70 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base-x64",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "toolchainFile": "C:/vcpkg/scripts/buildsystems/vcpkg.cmake",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": [ "Windows" ]
+        }
+      }
+    },
+    {
+      "name": "x64-Debug-Dev",
+      "displayName": "x64 Debug (Dev)",
+      "inherits": "base-x64",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CONFIGURATION_TYPE": "x64-Debug-Dev"
+      }
+    },
+    {
+      "name": "x64-Debug-Dev-Console",
+      "displayName": "x64 Debug (Dev, Console)",
+      "inherits": "x64-Debug-Dev"
+    },
+    {
+      "name": "x64-Debug-Live",
+      "displayName": "x64 Debug (Live)",
+      "inherits": "base-x64",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CONFIGURATION_TYPE": "x64-Debug-Live"
+      }
+    },
+    {
+      "name": "x64-Release-Live",
+      "displayName": "x64 Release (Live)",
+      "inherits": "base-x64",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CONFIGURATION_TYPE": "x64-Release-Live"
+      }
+    },
+    {
+      "name": "x64-Release-Dev",
+      "displayName": "x64 Release (Dev)",
+      "inherits": "base-x64",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CONFIGURATION_TYPE": "x64-Release-Dev"
+      }
+    }
+  ]
+}
