@@ -48,6 +48,26 @@ Without a client folder the server starts empty; the agent opens a client with t
 Things to ask the agent: *"what does spell 116 do and which talents modify it"*, *"which archive does Spell.dbc come from"*,
 *"find every item with a proc on hit"*, *"pack this folder into patch-4.MPQ"*, *"what is at offset 0x1C of the client's SpellRec"*.
 
+## Fast and portable
+
+- **One file, nothing to install.** `WalkMPQMcp.exe` is a single static 5.5 MB executable that needs no runtimes or installer
+  and depends only on system DLLs. Copy it anywhere and point it at a client folder.
+- **Never touches the client.** The client is opened read-only, SQL runs on an in-memory SQLite database, and nothing is written
+  to disk unless you ask for it.
+- **Lazy.** Opening a client only reads the archive tables. A DBC / DB2 table is imported into SQL on its first query, and text
+  files are indexed on the first grep. After that the data stays in memory for the whole session.
+
+Ryzen 9 9950X3D, NVMe, warm OS file cache:
+
+| Operation | 3.3.5a — 16.5 GB, 199k files | 5.4.8 — 23.3 GB, 401k files |
+|---|---|---|
+| start the server and open the client | 16 ms | 0.44 s |
+| `grep` through every text file, first / next | 0.40 s / 46 ms (446 files) | 0.97 s / 0.10 s (2,850 files) |
+| first SQL query on `Spell` (table import) | 0.36 s (49,839 rows) | 0.13 s (94,842 rows) |
+| `spell_desc()` on every spell | 0.13 s | 0.20 s |
+| `WalkMPQ sql "SELECT * FROM Spell"` to CSV, whole process | 0.90 s | 0.77 s |
+| `WalkMPQ dbc-all`: every table to CSV, whole process | 1.1 s (245 tables, 55 MB) | 2.7 s (417 tables, 122 MB) |
+
 ## Also included
 
 | Binary | What it is |
